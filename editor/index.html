@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridIn · Local editor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <svg aria-hidden="true" width="22" height="28" viewBox="0 0 22 28">
+      <path d="M3 0v28 M11 0v28 M19 0v28" stroke="currentColor" stroke-width="6" stroke-dasharray="8 2"/>
+    </svg>
+    <strong>GridIn</strong>
+    <a href="http://127.0.0.1:4311/GridIn/" target="_blank" rel="noopener">Portfolio preview ↗</a>
+  </header>
+  <main>
+    <section>
+      <div class="label">Local editor</div>
+      <h1>Private draft</h1>
+      <p>Save this sample in a new, empty folder outside the GridIn project. To reopen it, select the folder containing both <b>composition.json</b> and <b>images</b>.</p>
+      <label for="title">Collection title</label>
+      <input id="title" type="text" autocomplete="off" disabled>
+      <div class="actions">
+        <button id="save" disabled>Save to folder</button>
+        <button id="open" disabled>Open draft</button>
+      </div>
+      <p id="status" role="status">Preparing sample images…</p>
+    </section>
+    <section aria-label="Draft preview">
+      <div id="preview"></div>
+      <details>
+        <summary>Framing and captions</summary>
+        <div id="settings"></div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

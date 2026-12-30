@@ -1,0 +1,30 @@
+# This repository is public. Keep unexpected files out of normal Git adds.
+*
+!/.gitignore
+!/README.md
+!/Start-GridIn.cmd
+!/serve.mjs
+
+# Only the editor source belongs here. Drafts stay outside the repository.
+!/editor/
+!/editor/*.html
+!/editor/*.css
+!/editor/*.js
+
+# GitHub Pages will serve docs. Keep the public source separate from exports.
+!/docs/
+!/docs/*.html
+!/docs/*.css
+!/docs/*.js
+
+# Reserve export names so a copied camera file or draft is ignored by default.
+!/docs/data/
+!/docs/data/.gitkeep
+!/docs/data/collections.json
+!/docs/data/gridin-*.json
+!/docs/images/
+!/docs/images/.gitkeep
+!/docs/images/gridin-*.jpg
+!/docs/images/gridin-*.jpeg
+!/docs/images/gridin-*.png
+!/docs/images/gridin-*.webp
