@@ -1,0 +1,174 @@
+body {
+  margin: 0;
+  background: #f8f7f3;
+  color: #20221f;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  /* Let the header shrink gradually so photos stay in view as the window gets shorter. */
+  --spacing: clamp(.75rem, min(2.25vw, 8svh - 2.25rem), 1.5rem);
+  width: min(94%, 60rem);
+  margin: 0 auto clamp(1.5rem, 6vw, 4rem);
+}
+header, .heading { display: flex; align-items: center; gap: .65rem; }
+header {
+  padding: var(--spacing) 0;
+  border-bottom: 1px solid #cfcec7;
+  font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+  font-weight: 650;
+}
+header svg { width: 1.1em; height: 1.4em; }
+header small { margin-left: auto; }
+.heading {
+  flex-wrap: wrap;
+  row-gap: .25rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: calc(var(--spacing) * 4 / 3) 0 clamp(.875rem, var(--spacing), 1.25rem);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(1.875rem, min(1.25rem + 3vw, 7svh), 3.25rem)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#status, small { color: #585a54; }
+small { font-size: .85rem; font-weight: 400; }
+
+/* Keep each row together even on narrow screens. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+/* Use whole pixels for matching horizontal and vertical gaps. */
+@media (max-width: 56rem) {
+  .grid { gap: 3px; }
+}
+@media (max-width: 36rem) {
+  .grid { gap: 2px; }
+}
+.grid figure {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e6e5df;
+}
+.grid button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.grid button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid white;
+  outline: 1px solid #222;
+}
+.grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* One photo spans the row. Its own proportions set the height. */
+.grid .wide {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
+.grid .wide button, .grid .wide img {
+  position: static;
+  display: block;
+  height: auto;
+}
+
+/* Lock the page while the viewer is open so closing it returns to the same row. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: max(4px, env(safe-area-inset-top)) 8px max(1rem, env(safe-area-inset-bottom));
+  background: #111110;
+  color: #f8f7f3;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "count count close" "previous photo next";
+  align-items: center;
+}
+.viewer .count {
+  grid-area: count;
+  margin-left: .8rem;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .09em;
+  color: #cccac4;
+}
+.viewer .close { grid-area: close; }
+.viewer .previous { grid-area: previous; }
+.viewer .next { grid-area: next; }
+.viewer button {
+  width: 100%;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.viewer button:hover { background: #ffffff14; }
+.viewer button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.viewer figure {
+  grid-area: photo;
+  align-self: stretch;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.viewer img {
+  min-height: 0;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.viewer figcaption {
+  flex: none;
+  max-width: min(100%, 42rem);
+  max-height: 20dvh;
+  margin-top: .875rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  text-wrap: balance;
+  text-align: center;
+  font-size: .9375rem;
+}
+
+/* Move the arrows above the photo to keep the full width on phones. */
+@media (max-width: 44rem) {
+  .viewer[open] {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 48px);
+    grid-template-areas: "count previous next close" "photo photo photo photo";
+  }
+}

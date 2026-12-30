@@ -17,6 +17,9 @@
 !/docs/*.css
 !/docs/*.js
 
+# Local grid test with embedded sample images. Never include it in an export.
+/docs/preview.html
+
 # Reserve export names so a copied camera file or draft is ignored by default.
 !/docs/data/
 !/docs/data/.gitkeep
