@@ -56,20 +56,48 @@
         <h2 id="details-title">Photo details</h2>
         <span id="count"></span>
       </div>
-      <div id="movement" role="group" aria-label="Move selected photo">
-        <span>Move</span>
-        <button type="button" data-move="left" aria-label="Move left" title="Move left (←)" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-        </button>
-        <button type="button" data-move="up" aria-label="Move up" title="Move up (↑)" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
-        </button>
-        <button type="button" data-move="down" aria-label="Move down" title="Move down (↓)" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-        </button>
-        <button type="button" data-move="right" aria-label="Move right" title="Move right (→)" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </button>
+      <div id="photo-tools">
+        <div id="movement" role="group" aria-label="Move selected photo">
+          <span>Move</span>
+          <button type="button" data-move="left" aria-label="Move left" title="Move left (←)" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" data-move="up" aria-label="Move up" title="Move up (↑)" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+          <button type="button" data-move="down" aria-label="Move down" title="Move down (↓)" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+          </button>
+          <button type="button" data-move="right" aria-label="Move right" title="Move right (→)" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="frame-toggle" aria-controls="framing" aria-expanded="false">Frame</button>
+        </div>
+        <div id="framing" role="group" aria-label="Thumbnail framing" hidden>
+          <div class="frame-heading">
+            <h3>Framing</h3>
+            <button type="button" id="reset-frame" aria-label="Reset framing" title="Reset to 1× and centre">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+              Reset
+            </button>
+          </div>
+          <div class="adjust">
+            <label for="zoom">Zoom</label>
+            <input id="zoom" type="range" min="1" max="4" step="0.01">
+            <span><input type="number" aria-label="Zoom value">×</span>
+          </div>
+          <div class="adjust">
+            <label for="x">Horizontal</label>
+            <input id="x" type="range" min="0" max="100" step="0.1">
+            <span><input type="number" aria-label="Horizontal position in percent">%</span>
+          </div>
+          <div class="adjust">
+            <label for="y">Vertical</label>
+            <input id="y" type="range" min="0" max="100" step="0.1">
+            <span><input type="number" aria-label="Vertical position in percent">%</span>
+          </div>
+          <p id="frame-hint"></p>
+        </div>
       </div>
       <div class="panel-body">
         <div id="settings"></div>
@@ -97,12 +125,7 @@
         <span><strong></strong><small></small></span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
-      <dl>
-        <div><dt>Width</dt><dd class="span"></dd></div>
-        <div><dt>Zoom</dt><dd class="zoom"></dd></div>
-        <div><dt>Position X</dt><dd class="x"></dd></div>
-        <div><dt>Position Y</dt><dd class="y"></dd></div>
-      </dl>
+      <p class="span"></p>
       <button type="button" class="remove">Remove from draft</button>
     </details>
   </template>

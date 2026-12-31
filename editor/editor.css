@@ -11,7 +11,7 @@ body {
   color: #232621;
   font: 1rem/1.5 system-ui, sans-serif;
 }
-h1, h2, p, dl, dd, figure { margin: 0; }
+h1, h2, h3, p, figure { margin: 0; }
 svg {
   flex: none;
   width: 1.125rem;
@@ -25,7 +25,7 @@ svg {
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 /* Keep folder actions within reach on long collections. */
-header, h1, header a, .actions, button, .heading, label, .panel-heading, summary {
+header, h1, header a, .actions, button, .heading, .heading label, .panel-heading, summary {
   display: flex;
   align-items: center;
   gap: .6rem;
@@ -86,7 +86,7 @@ main {
 }
 .heading, .panel-heading { justify-content: space-between; }
 .heading { flex-wrap: wrap; gap: .375rem 1rem; margin-bottom: .75rem; }
-label { min-width: 0; max-width: 100%; gap: .875rem; color: var(--muted); cursor: text; }
+.heading label { min-width: 0; max-width: 100%; gap: .875rem; color: var(--muted); cursor: text; }
 #title {
   field-sizing: content;
   min-width: 1ch;
@@ -101,7 +101,7 @@ label { min-width: 0; max-width: 100%; gap: .875rem; color: var(--muted); cursor
 }
 label:hover #title, #title:focus { border-color: currentColor; }
 #title:focus { outline: none; text-overflow: clip; }
-#status, #count, #hint, small, dt { color: var(--muted); font-size: .8125rem; }
+#status, #count, #hint, small, .span { color: var(--muted); font-size: .8125rem; }
 #status { overflow-wrap: anywhere; }
 #status[data-state="success"] { color: #236342; }
 #status[data-state="error"] { color: #973a25; }
@@ -124,7 +124,7 @@ label:hover #title, #title:focus { border-color: currentColor; }
 figure {
   position: relative;
   aspect-ratio: 3 / 4;
-  overflow: hidden;
+  overflow: clip;
   scroll-margin-top: calc(var(--bar) + .25rem);
   scroll-margin-bottom: var(--move-space, 0);
 }
@@ -184,8 +184,8 @@ aside {
 }
 .panel-heading { padding: 1.5rem 1.5rem .875rem; }
 .panel-body { overflow: auto; padding: 0 1.5rem 1.5rem; }
-/* In a compact layout the arrows sit between the grid and the details. */
-#movement {
+/* In a compact layout the tools sit between the grid and the details. */
+#photo-tools {
   display: none;
   grid-area: 2 / 1;
   place-self: start center;
@@ -193,22 +193,71 @@ aside {
   top: calc(var(--bar) + .5rem);
   bottom: max(.5rem, env(safe-area-inset-bottom));
   z-index: 2;
-  width: min(19rem, 100% - 1rem);
+  width: min(22rem, 100% - 1rem);
   margin-bottom: 1rem;
   padding: .375rem .625rem;
   border-radius: .75rem;
   box-shadow: 0 2px 16px #18251e30, 0 0 0 1px var(--line);
-  align-items: center;
-  gap: .375rem;
+  flex: none;
   background: var(--paper);
   color: var(--green);
   font-size: .875rem;
-  font-weight: 550;
 }
-#movement span { margin-right: .5rem; }
+main:has(.tile[aria-pressed="true"]) #photo-tools { display: block; }
+#movement { display: flex; align-items: center; gap: .375rem; font-weight: 550; }
+#movement span { display: none; margin-right: .5rem; }
 #movement button { flex: 1; padding: 0; min-height: 2.75rem; }
-#movement button:disabled { cursor: default; opacity: .35; }
-main:has(.tile[aria-pressed="true"]) #movement { display: flex; }
+#photo-tools button:disabled { cursor: default; opacity: .35; }
+#movement #frame-toggle { flex: none; padding-inline: .65rem; }
+#frame-toggle[aria-expanded="true"] { background: #e6ede8; border-color: var(--green); }
+#framing { display: none; margin-top: .5rem; border-top: 1px solid var(--line); }
+#photo-tools:has(#frame-toggle[aria-expanded="true"]) #framing { display: block; }
+.frame-heading { display: flex; align-items: center; justify-content: space-between; padding-top: .25rem; }
+h3 { font-size: .875rem; font-weight: 650; }
+#reset-frame {
+  flex: none;
+  min-height: 2rem;
+  padding-inline: .375rem;
+  border: 0;
+  gap: .3rem;
+  font-size: .8125rem;
+}
+#reset-frame svg { width: 1rem; height: 1rem; }
+.adjust {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem;
+  gap: .5rem;
+  align-items: center;
+  min-height: 2.375rem;
+  font-size: .8125rem;
+}
+.adjust input { width: 100%; min-width: 0; margin: 0; }
+.adjust input[type="range"] { accent-color: var(--green); height: 2rem; cursor: pointer; }
+.adjust span {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  padding: .25rem .375rem;
+  border: 1px solid #c9cbc2;
+  border-radius: .375rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.adjust input[type="number"] {
+  border: 0;
+  padding: 0;
+  text-align: right;
+  background: transparent;
+  color: var(--green);
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.adjust span:focus-within { outline: 2px solid var(--green); }
+.adjust input[type="number"]:focus { outline: none; }
+.adjust:has(:disabled) { opacity: .55; }
+.adjust input:disabled { cursor: default; }
+#frame-hint { margin: .375rem 0 .125rem; font-size: .75rem; color: var(--muted); }
+
 h2 { font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
 details { border-top: 1px solid var(--line); }
 details[open] {
@@ -236,17 +285,7 @@ summary strong { font-size: .9rem; font-weight: 600; white-space: pre-wrap; }
 summary small { display: block; margin-top: .125rem; }
 summary svg { margin-left: auto; color: var(--muted); }
 details[open] summary svg { transform: rotate(180deg); }
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .625rem;
-  padding: 0 0 1rem;
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-}
-dt { font-size: .75rem; }
-dd { margin-top: .15rem; overflow-wrap: anywhere; }
+.span { margin: -.25rem 0 .75rem; }
 #hint { display: flex; gap: .625rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 #hint svg { margin-top: .1rem; }
 
@@ -272,18 +311,45 @@ dialog form { justify-content: flex-end; margin-top: 1.5rem; }
 
 /* On narrow windows the details are always accessible below the canvas. */
 @media (width > 56rem) {
-  aside:not(.collapsed) #movement {
-    display: flex;
+  aside:not(.collapsed) #photo-tools {
+    display: block;
     position: static;
     align-self: stretch;
     width: auto;
     padding: 0 1.5rem;
     box-shadow: none;
   }
+  aside:not(.collapsed) #movement span, aside:not(.collapsed) #framing:not([hidden]) { display: block; }
+  aside:not(.collapsed) #frame-toggle { display: none; }
   aside.collapsed { display: contents; }
-  aside.collapsed > :not(#movement) { display: none; }
+  aside.collapsed > :not(#photo-tools) { display: none; }
   main:has(aside.collapsed) { --move-space: 4.25rem; }
+  /* With the sidebar closed, keep the three photos visible above the controls. */
+  main:has(aside.collapsed #frame-toggle[aria-expanded="true"]) { --move-space: 7.5rem; }
+  aside.collapsed #photo-tools:has(#frame-toggle[aria-expanded="true"]) {
+    width: min(60rem, 100% - 2rem);
+    padding-inline: .875rem;
+  }
+  aside.collapsed #movement { max-width: 20rem; margin-inline: auto; }
+  aside.collapsed #photo-tools:has(#frame-toggle[aria-expanded="true"]) #framing {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: .375rem;
+    padding-top: .375rem;
+  }
+  aside.collapsed .frame-heading { position: absolute; right: .875rem; top: .5rem; gap: .75rem; }
+  aside.collapsed #frame-hint { position: absolute; left: .875rem; top: .8rem; }
   main:has(aside.collapsed) .tile[aria-pressed="true"] + .remove-compact { display: flex; }
+}
+/* A short window needs the space above the row while framing at full size. */
+@media (width > 56rem) and (height < 39rem) {
+  body:has(aside.collapsed #frame-toggle[aria-expanded="true"]) header { position: static; }
+  main:has(aside.collapsed #frame-toggle[aria-expanded="true"]) { --bar: 0px; }
+}
+@media (width > 56rem) and (height < 31rem) {
+  aside { overflow-y: auto; }
+  .panel-body { overflow: visible; }
 }
 @media (max-width: 56rem) {
   .tile[aria-pressed="true"] + .remove-compact { display: flex; }
@@ -291,6 +357,7 @@ dialog form { justify-content: flex-end; margin-top: 1.5rem; }
   header { gap: .75rem; padding: 0 1rem; }
   h1 span, #toggle { display: none; }
   main { grid-template-columns: minmax(0, 1fr); align-content: start; --move-space: 4.25rem; }
+  main:has(#frame-toggle[aria-expanded="true"]) { --move-space: 16rem; }
   aside { display: contents; }
   .panel-heading, .panel-body { padding-inline: var(--gutter); background: var(--paper); }
   .panel-body { overflow: visible; }

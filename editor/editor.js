@@ -1,6 +1,7 @@
 import { sample, sampleFiles } from './sample.js';
 import { saveNewDraft, openDraft } from './storage.js';
 import { moveTargets } from './movement.js';
+import { bindFraming, frameImage } from './framing.js';
 
 const title = document.querySelector('#title');
 const add = document.querySelector('#import');
@@ -16,8 +17,9 @@ const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
 const toggle = document.querySelector('#toggle');
 const panel = document.querySelector('#details');
-const movement = document.querySelector('#movement');
-const arrows = movement.querySelectorAll('button');
+const photoTools = document.querySelector('#photo-tools');
+const frameToggle = document.querySelector('#frame-toggle');
+const arrows = photoTools.querySelectorAll('[data-move]');
 const removal = document.querySelector('#removal');
 const targetImage = removal.querySelector('img');
 let current;
@@ -44,14 +46,16 @@ function draftStatus() {
   report('Sample draft · Import photos to replace it');
 }
 
-function photoDetails({ src, originalName, caption, zoom, x, y, span }) {
+const showFraming = bindFraming(() => {
+  current.changed = true;
+  draftStatus();
+});
+
+function photoDetails({ src, originalName, caption, span }) {
   const row = document.importNode(info.content.firstElementChild, true);
   row.querySelector('strong').textContent = caption.trim() || originalName || 'No caption';
   row.querySelector('small').textContent = caption.trim() && originalName ? originalName : src;
-  row.querySelector('.span').textContent = span === 3 ? 'Full width' : 'Single';
-  row.querySelector('.zoom').textContent = zoom + '×';
-  row.querySelector('.x').textContent = x + '%';
-  row.querySelector('.y').textContent = y + '%';
+  row.querySelector('.span').textContent = span === 3 ? 'Full width · 3 columns' : 'Single column · 3:4';
   return row;
 }
 
@@ -60,8 +64,7 @@ function showSelection(source) {
   // The side panel scrolls independently. On narrow screens stay in the chosen view.
   if (panel.offsetHeight) {
     selected.row.scrollIntoView({ block: 'nearest', container: 'nearest' });
-    if (source === 'grid') return;
-  } else if (source === 'panel') {
+  } else if (source === 'panel' && frameToggle.getAttribute('aria-expanded') === 'false') {
     return;
   }
   selected.frame.scrollIntoView({ block: 'nearest' });
@@ -84,6 +87,8 @@ function selectPhoto(photo, source = 'grid') {
     selected.row.open = false;
   }
   selected = photo === selected ? null : photo;
+  showFraming(selected);
+  if (!selected) frameToggle.setAttribute('aria-expanded', 'false');
   if (selected) {
     selected.button.setAttribute('aria-pressed', 'true');
     selected.row.open = true;
@@ -167,15 +172,14 @@ function removePhoto() {
 
 // Only add a photo once both views can display it. Decode one file at a time.
 async function appendPhoto(grid, rows, block, file) {
-  const { caption, originalName, span, x, y, zoom } = block;
+  const { caption, originalName, span } = block;
   const frame = document.importNode(frameTemplate.content.firstElementChild, true);
   const button = frame.querySelector('.tile');
   if (span === 3) frame.className = 'wide';
   const img = button.querySelector('img');
   img.alt = caption.trim() || originalName || '';
   button.setAttribute('aria-label', 'Select ' + (img.alt || block.src));
-  img.style.objectPosition = img.style.transformOrigin = x + '% ' + y + '%';
-  img.style.transform = 'scale(' + zoom + ')';
+  frameImage(img, block);
   const row = photoDetails(block);
   const thumbnail = row.querySelector('img');
   img.src = thumbnail.src = URL.createObjectURL(file);
@@ -184,7 +188,7 @@ async function appendPhoto(grid, rows, block, file) {
   } finally {
     URL.revokeObjectURL(img.src);
   }
-  const photo = { block, frame, button, row };
+  const photo = { block, frame, button, row, image: img };
   button.addEventListener('click', () => selectPhoto(photo));
   row.querySelector('summary').addEventListener('click', event => {
     event.preventDefault();
@@ -219,6 +223,8 @@ function showBlocks(grid, rows, append = false) {
 
 // Build the replacement first. A missing or invalid image leaves the last view intact.
 async function display({ draft, files }, notice) {
+  const isSample = draft === sample;
+  if (isSample) draft = structuredClone(sample);
   const grid = document.createDocumentFragment();
   const rows = document.createDocumentFragment();
   for (const block of draft.blocks) {
@@ -231,14 +237,14 @@ async function display({ draft, files }, notice) {
     }
   }
   title.value = draft.title;
-  current = { draft, files, notice, isSample: draft === sample };
+  current = { draft, files, notice, isSample };
   showBlocks(grid, rows);
   draftStatus();
 }
 
 function busy(value) {
   add.disabled = save.disabled = open.disabled = title.disabled = value;
-  preview.inert = settings.inert = movement.inert = value;
+  preview.inert = settings.inert = photoTools.inert = value;
 }
 
 // A picker filter alone also lets renamed files through.
@@ -359,6 +365,11 @@ title.addEventListener('input', draftStatus);
 for (const arrow of arrows) {
   arrow.addEventListener('click', () => movePhoto(arrow.dataset.move));
 }
+frameToggle.addEventListener('click', () => {
+  const expanded = frameToggle.getAttribute('aria-expanded') === 'true';
+  frameToggle.setAttribute('aria-expanded', String(!expanded));
+  showSelection('move');
+});
 toggle.addEventListener('click', () => {
   const collapsed = panel.classList.toggle('collapsed');
   toggle.setAttribute('aria-expanded', String(!collapsed));
@@ -375,9 +386,10 @@ removal.addEventListener('close', () => {
 document.addEventListener('keydown', event => {
   if (!selected || removal.open || preview.inert || event.target === title) return;
   if (event.key === 'Escape') return selectPhoto(null);
+  if (event.target instanceof HTMLInputElement) return;
   const onPhoto = selected.frame.contains(event.target) || selected.row.contains(event.target);
   if (onPhoto && event.key === 'Delete' && !event.repeat) askToRemove();
-  if ((!onPhoto && !movement.contains(event.target)) ||
+  if ((!onPhoto && !event.target.closest('[data-move]')) ||
       event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
   if (event.key.startsWith('Arrow')) {
     event.preventDefault();

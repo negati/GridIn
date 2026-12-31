@@ -21,8 +21,8 @@ GridIn window before starting another copy.
 ## Local editor
 
 Click the title above the grid to rename the collection. **Photo details**
-shows the uncropped images and captions in grid order. Expand a row to
-check its width, zoom and position. These values are currently read-only.
+shows uncropped images and captions in grid order. Select a photo to
+check its width and adjust how it fits the grid.
 Use the panel button at the top right to give the grid more room.
 On narrow screens, the details appear below the grid.
 
@@ -77,6 +77,23 @@ or the move buttons have focus.
 
 The selected photo keeps its caption, zoom and position. Save the draft
 to keep the new order.
+
+### Frame a photo
+
+Select a photo to show **Framing**. If the panel is hidden or below the
+grid, choose **Frame** beside the move arrows. Drag a slider or type a
+number to see the grid update. While a control has focus, the arrow keys
+fine-tune its value and the photo stays in its grid position.
+
+- **Zoom** ranges from 1× to 4× in steps of 0.01×.
+- **Horizontal** and **Vertical** adjust the crop in steps of 0.1%.
+  Use 0% for the left or top edge, 50% for the centre and 100% for the
+  right or bottom edge. If a photo already fits along an axis, zoom in
+  to make room to move it. Full-width photos fit both axes at 1×.
+- **Reset** centres the selected photo at 1× without changing its width.
+
+Use **Save to folder** to keep the new framing. Each appearance of a photo
+has its own settings in `composition.json`. The image file stays untouched.
 
 ### Save and reopen a draft
 
