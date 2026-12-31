@@ -10,32 +10,114 @@
 </head>
 <body>
   <header>
-    <svg aria-hidden="true" width="22" height="28" viewBox="0 0 22 28">
-      <path d="M3 0v28 M11 0v28 M19 0v28" stroke="currentColor" stroke-width="6" stroke-dasharray="8 2"/>
-    </svg>
-    <strong>GridIn</strong>
-    <a href="http://127.0.0.1:4311/GridIn/" target="_blank" rel="noopener">Portfolio preview ↗</a>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 22 28">
+        <path d="M3 0v28 M11 0v28 M19 0v28" stroke-width="6" stroke-dasharray="8 2" stroke-linecap="butt"/>
+      </svg>
+      GridIn <span>Local editor</span>
+    </h1>
+    <a href="http://127.0.0.1:4311/GridIn/" target="_blank" rel="noopener"
+       title="Open the local portfolio in a new tab">Portfolio
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <div class="actions">
+      <input id="photos" type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden>
+      <button id="import" title="Choose one or more JPEG, PNG or WebP photos" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M3 17l5-5 4 4 4-5 5 6M19 2v6m-3-3h6"/><circle cx="9" cy="8.5" r="1"/></svg>
+        Import photos
+      </button>
+      <button id="open" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 19h16l3-9H6z"/></svg>
+        Open draft
+      </button>
+      <button id="save" aria-describedby="hint" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Save to folder
+      </button>
+    </div>
+    <button id="toggle" aria-controls="details" aria-expanded="true" aria-label="Photo details" title="Toggle photo details">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+    </button>
   </header>
   <main>
-    <section>
-      <div class="label">Local editor</div>
-      <h1>Private draft</h1>
-      <p>Save this sample in a new, empty folder outside the GridIn project. To reopen it, select the folder containing both <b>composition.json</b> and <b>images</b>.</p>
-      <label for="title">Collection title</label>
-      <input id="title" type="text" autocomplete="off" disabled>
-      <div class="actions">
-        <button id="save" disabled>Save to folder</button>
-        <button id="open" disabled>Open draft</button>
+    <section class="canvas" aria-label="Composition">
+      <div class="heading">
+        <label title="Edit collection title">
+          <input id="title" type="text" aria-label="Collection title" placeholder="Untitled" autocomplete="off" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+        </label>
+        <p id="status" role="status">Preparing sample images…</p>
       </div>
-      <p id="status" role="status">Preparing sample images…</p>
-    </section>
-    <section aria-label="Draft preview">
       <div id="preview"></div>
-      <details>
-        <summary>Framing and captions</summary>
-        <div id="settings"></div>
-      </details>
+      <p id="empty" hidden>No photos in this draft. Choose <b>Import photos</b> to add some.</p>
     </section>
+    <aside id="details" aria-labelledby="details-title">
+      <div class="panel-heading">
+        <h2 id="details-title">Photo details</h2>
+        <span id="count"></span>
+      </div>
+      <div id="movement" role="group" aria-label="Move selected photo">
+        <span>Move</span>
+        <button type="button" data-move="left" aria-label="Move left" title="Move left (←)" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <button type="button" data-move="up" aria-label="Move up" title="Move up (↑)" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
+        <button type="button" data-move="down" aria-label="Move down" title="Move down (↓)" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </button>
+        <button type="button" data-move="right" aria-label="Move right" title="Move right (→)" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div id="settings"></div>
+        <p id="hint">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          Save private drafts in a new, empty folder outside the GridIn project.
+        </p>
+      </div>
+    </aside>
   </main>
+
+  <template id="photo-frame">
+    <figure>
+      <button type="button" class="tile" aria-pressed="false"><img alt="" draggable="false"></button>
+      <button type="button" class="remove-compact" aria-label="Remove selected photo" title="Remove from draft">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+      </button>
+    </figure>
+  </template>
+
+  <template id="photo-info">
+    <details>
+      <summary>
+        <img alt="">
+        <span><strong></strong><small></small></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <dl>
+        <div><dt>Width</dt><dd class="span"></dd></div>
+        <div><dt>Zoom</dt><dd class="zoom"></dd></div>
+        <div><dt>Position X</dt><dd class="x"></dd></div>
+        <div><dt>Position Y</dt><dd class="y"></dd></div>
+      </dl>
+      <button type="button" class="remove">Remove from draft</button>
+    </details>
+  </template>
+
+  <dialog id="removal" aria-labelledby="removal-title" aria-describedby="removal-note">
+    <h2 id="removal-title">Remove this photo?</h2>
+    <div class="target">
+      <img alt="">
+      <div><strong></strong><small></small></div>
+    </div>
+    <p id="removal-note">Only the open draft will change. Your original file and previously saved drafts will stay untouched.</p>
+    <form method="dialog">
+      <button autofocus>Cancel</button>
+      <button type="button" id="confirm-remove">Remove photo</button>
+    </form>
+  </dialog>
 </body>
 </html>

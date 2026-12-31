@@ -10,7 +10,7 @@ The launcher uses Node.js 22 and its built-in modules. No package install is nee
 
 | Open in Chrome | What it serves |
 | --- | --- |
-| [Local editor](http://127.0.0.1:4310/) | Files from `editor/` and the private draft test |
+| [Local editor](http://127.0.0.1:4310/) | The private composition workspace in `editor/` |
 | [Portfolio preview](http://127.0.0.1:4311/GridIn/) | Files from `docs/` under the same path used by GitHub Pages |
 
 Both addresses work only on this computer. Use the exact addresses above.
@@ -18,20 +18,80 @@ Refresh the page after editing a file. Press Ctrl+C in the launcher window
 to stop both servers. If a port is already in use, check for an existing
 GridIn window before starting another copy.
 
-## Test saving and reopening a draft
+## Local editor
 
-1. In desktop Chrome, open the editor and change the sample title so you can
-   tell the saved version apart from the default.
+Click the title above the grid to rename the collection. **Photo details**
+shows the uncropped images and captions in grid order. Expand a row to
+check its width, zoom and position. These values are currently read-only.
+Use the panel button at the top right to give the grid more room.
+On narrow screens, the details appear below the grid.
+
+**Portfolio** opens the local copy of the public site in a new tab.
+It only shows collections listed in `docs/data/collections.json`.
+Your open draft stays in the editor.
+
+### Import photographs
+
+In desktop Chrome, choose **Import photos** and select one or more JPEG,
+PNG or WebP files. Use Ctrl or Shift to select several files. The first
+successful import replaces the built-in sample and keeps any custom title.
+Later imports append to the collection, including after **Open draft**.
+
+Photos appear in the order Chrome supplies them, centered in 3:4 frames
+at 1× zoom. GridIn reports unreadable or unsupported files and keeps the
+valid photos. If none are valid, the composition stays unchanged.
+
+Import reads the photos locally. **Save to folder** copies the original
+bytes under unique names, even when two photos have the same filename.
+The private draft keeps the original filenames as labels. Keep the source
+files available until you save. Save before reloading, closing the editor
+or opening another draft to keep your changes.
+
+### Select and remove a photo
+
+Click a photo in the grid or its row in **Photo details** to select it.
+Click it again or press Escape to clear the selection.
+
+Choose **Remove from draft** in the expanded row. If the panel is hidden
+or below the grid, you can also use the minus button on the selected photo.
+Pressing Delete while the selected photo or its row has focus opens the
+same confirmation.
+
+Check the thumbnail and photo number, then choose **Remove photo** or
+**Cancel**. Removal affects only that appearance in the open draft. Other
+uses of the same image, original files and earlier saves stay untouched.
+
+### Move a photo
+
+Select a photo and use the **Move** arrows above the details list. With the
+panel hidden or below the grid, the arrows stay within reach below the photos.
+You can also use the keyboard arrows while the selected photo, its details
+or the move buttons have focus.
+
+- Left and right swap neighbours in the same row. Up and down swap photos
+  in the same column. An arrow is disabled at an edge or an empty cell.
+- To move a full-width row, select the wide photo and use up or down.
+  It moves past the adjacent photo row as one image. Standard photos
+  fill the available columns on either side.
+- Text separates galleries. Moves stay within the current gallery.
+
+The selected photo keeps its caption, zoom and position. Save the draft
+to keep the new order.
+
+### Save and reopen a draft
+
+1. Give the collection a title. You can also practice with the built-in sample.
 2. Select **Save to folder**. Create and select an empty folder outside the
    repository, such as `%USERPROFILE%\GridIn-Private\Light-test`. Give Chrome
    access only to that folder. Wait for **Saved and read back**.
-3. Close the editor tab. Open the editor again, choose **Open draft** and
-   select the same folder. Check the title and expand **Framing and captions**.
+3. Open the editor again, choose **Open draft** and select the folder that
+   contains both `composition.json` and `images/`. Stay one level above
+   `images/`. Check for **Opened from** followed by the draft folder name.
 
 The sample uses four generated PNGs. It does not need personal photographs.
 The order is 03, 01, 02, then 04 at full width. Image paths are relative to
 the draft folder, so keep `composition.json` and `images/` together.
-For this test each save needs an empty folder. Opening a draft is read-only.
+Each save needs an empty folder. Opening a draft is read-only.
 Neither operation exports or publishes a collection.
 
 ## Project layout

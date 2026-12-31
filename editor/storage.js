@@ -8,6 +8,7 @@ function imageNames(draft) {
     if (block?.type === 'text' && typeof block.text === 'string') continue;
     if (block?.type !== 'photo' || typeof block.src !== 'string' ||
         !/^images\/[\w-]+\.(png|jpe?g|webp)$/i.test(block.src) ||
+        (block.originalName !== undefined && typeof block.originalName !== 'string') ||
         !Number.isFinite(block.zoom) || block.zoom < 1 ||
         ![block.x, block.y].every(value => Number.isFinite(value) && value >= 0 && value <= 100) ||
         ![1, 3].includes(block.span) || typeof block.caption !== 'string') {
@@ -30,7 +31,7 @@ async function writeFile(folder, name, data) {
   }
 }
 
-// This proof only creates new drafts. Never replace a previous save or an original.
+// Only create new drafts. Never replace a previous save or an original.
 export async function saveNewDraft(folder, draft, files) {
   const sources = imageNames(draft);
   for (const src of sources) {
